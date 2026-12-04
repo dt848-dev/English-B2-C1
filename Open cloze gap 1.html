@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2/C1 Open Cloze: Social Media & Exam Stress</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-top: 0;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+    }
+
+    .instructions {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    .passage p {
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .gap-wrapper {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      margin: 0 2px;
+    }
+
+    .gap-num {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    input.gap {
+      width: 105px;
+      padding: 3px 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      text-align: center;
+      transition: all 0.2s;
+      background: #f8fafc;
+    }
+
+    input.gap:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    input.gap.correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    input.gap.wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: #7f1d1d;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      align-items: center;
+    }
+
+    button {
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-check:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    #score-display {
+      margin-left: auto;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .answer-key {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .answer-key h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Open Cloze: Social Media & Exam Stress (B2–C1)</h1>
+  
+  <div class="instructions">
+    <strong>Instructions:</strong> Read the text below and think of the word which best fits each gap. Use only <strong>one word</strong> in each gap.
+  </div>
+
+  <div class="passage">
+    <p>
+      You know exams are around the corner, and you can’t stop checking your Facebook? If that is 
+      <span class="gap-wrapper"><span class="gap-num">(1)</span><input type="text" class="gap" data-id="1" autocomplete="off"></span>, 
+      you are 
+      <span class="gap-wrapper"><span class="gap-num">(2)</span><input type="text" class="gap" data-id="2" autocomplete="off"></span> 
+      to get bad results because of your more than apparent internet addiction.
+    </p>
+
+    <p>
+      <span class="gap-wrapper"><span class="gap-num">(3)</span><input type="text" class="gap" data-id="3" autocomplete="off"></span> 
+      can be considered an internet addict when the internet becomes a priority in life, above other priorities, such as exams. Social media is known 
+      <span class="gap-wrapper"><span class="gap-num">(4)</span><input type="text" class="gap" data-id="4" autocomplete="off"></span> 
+      a rush of happiness and contentment 
+      <span class="gap-wrapper"><span class="gap-num">(5)</span><input type="text" class="gap" data-id="5" autocomplete="off"></span> 
+      the release of dopamine, a neurotransmitter which helps control the brain’s reward and pleasure centres, and which plays a key role in addictions. The more people use social media, 
+      <span class="gap-wrapper"><span class="gap-num">(6)</span><input type="text" class="gap" data-id="6" autocomplete="off"></span> 
+      stimulation they receive, which makes them more vulnerable to addiction.
+    </p>
+
+    <p>
+      And teens get more easily addicted to the internet and social media because their brains are still developing and they still have to set their priorities, and that makes it more difficult 
+      <span class="gap-wrapper"><span class="gap-num">(7)</span><input type="text" class="gap" data-id="7" autocomplete="off"></span> 
+      control their use of social media even when they know that they really need to study for exams.
+    </p>
+
+    <p>
+      Social media is a constant source of text, photographs, videos – all of 
+      <span class="gap-wrapper"><span class="gap-num">(8)</span><input type="text" class="gap" data-id="8" autocomplete="off"></span> 
+      provide stimulus to the brain making the activity addictive. And peer pressure also adds to it, because teenagers feel that they would miss out on what’s going on among their friends if they 
+      <span class="gap-wrapper"><span class="gap-num">(9)</span><input type="text" class="gap" data-id="9" autocomplete="off"></span> 
+      constantly check their Instagram, WhatsApp or Facebook.
+    </p>
+
+    <p>
+      <span class="gap-wrapper"><span class="gap-num">(10)</span><input type="text" class="gap" data-id="10" autocomplete="off"></span> 
+      seems that addiction to social media is more common in teens with lower self-esteem, 
+      <span class="gap-wrapper"><span class="gap-num">(11)</span><input type="text" class="gap" data-id="11" autocomplete="off"></span> 
+      their online interactions make them 
+      <span class="gap-wrapper"><span class="gap-num">(12)</span><input type="text" class="gap" data-id="12" autocomplete="off"></span> 
+      they are part of a group.
+    </p>
+
+    <p>
+      Of course, parents on 
+      <span class="gap-wrapper"><span class="gap-num">(13)</span><input type="text" class="gap" data-id="13" autocomplete="off"></span> 
+      don’t have a clue what their kids do online. Not only 
+      <span class="gap-wrapper"><span class="gap-num">(14)</span><input type="text" class="gap" data-id="14" autocomplete="off"></span> 
+      have little or no idea how to technically control their children’s behaviour online, but they also have the added problem that teenagers are absolute experts 
+      <span class="gap-wrapper"><span class="gap-num">(15)</span><input type="text" class="gap" data-id="15" autocomplete="off"></span> 
+      concealing everything from their parents.
+    </p>
+  </div>
+
+  <div class="controls">
+    <button class="btn-check" onclick="checkAnswers()">Check Answers</button>
+    <button class="btn-secondary" onclick="toggleKey()">Show / Hide Answers</button>
+    <button class="btn-secondary" onclick="resetQuiz()">Reset</button>
+    <span id="score-display"></span>
+  </div>
+
+  <div class="answer-key" id="answer-key">
+    <h3>Accepted Answers</h3>
+    <div class="answer-grid" id="answer-list"></div>
+  </div>
+</div>
+
+<script>
+  const answers = {
+    1: ["so", "true", "correct"],
+    2: ["likely", "bound", "certain", "sure"],
+    3: ["someone", "somebody", "one", "anyone", "you"],
+    4: ["for"],
+    5: ["through", "via", "by", "from"],
+    6: ["the more", "more"], // Note: "the more" is standard; "more" included for flexibility
+    7: ["to"],
+    8: ["which"],
+    9: ["didn't", "did not"],
+    10: ["it"],
+    11: ["as", "since", "because", "for"],
+    12: ["feel", "believe", "think"],
+    13: ["average", "the whole"],
+    14: ["do they"],
+    15: ["at", "in"]
+  };
+
+  function checkAnswers() {
+    const inputs = document.querySelectorAll("input.gap");
+    let score = 0;
+
+    inputs.forEach(input => {
+      const id = input.dataset.id;
+      const userVal = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+      const validAnswers = answers[id];
+
+      input.classList.remove("correct", "wrong");
+
+      if (validAnswers.includes(userVal)) {
+        input.classList.add("correct");
+        score++;
+      } else {
+        input.classList.add("wrong");
+      }
+    });
+
+    document.getElementById("score-display").textContent = `Score: ${score} / ${inputs.length}`;
+  }
+
+  function resetQuiz() {
+    const inputs = document.querySelectorAll("input.gap");
+    inputs.forEach(input => {
+      input.value = "";
+      input.classList.remove("correct", "wrong");
+    });
+    document.getElementById("score-display").textContent = "";
+    document.getElementById("answer-key").style.display = "none";
+  }
+
+  function toggleKey() {
+    const keyBox = document.getElementById("answer-key");
+    const list = document.getElementById("answer-list");
+    
+    if (keyBox.style.display === "block") {
+      keyBox.style.display = "none";
+      return;
+    }
+
+    list.innerHTML = "";
+    for (const [num, opts] of Object.entries(answers)) {
+      const item = document.createElement("div");
+      item.innerHTML = `<strong>(${num})</strong> ${opts.join(" / ")}`;
+      list.appendChild(item);
+    }
+    keyBox.style.display = "block";
+  }
+</script>
+
+</body>
+</html>
