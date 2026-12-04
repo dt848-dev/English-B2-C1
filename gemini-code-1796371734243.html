@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English B2–C1 Challenge Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.8;
+      margin: 0;
+      padding-bottom: 4rem;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header h1 { margin: 0; font-size: 1.4rem; }
+    .header p { margin: 0.2rem 0 0; font-size: 0.88rem; color: #c7d2fe; }
+    .stats {
+      display: flex;
+      gap: 1.1rem;
+      background: rgba(255,255,255,0.14);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .xp { color: #fde047; }
+    .wrap {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      padding: 0 1.25rem;
+    }
+    .label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #4f46e5;
+      box-shadow: 0 8px 18px rgba(79,70,229,0.12);
+    }
+    .card.open {
+      border-color: #4f46e5;
+      background: #eef2ff;
+    }
+    .card.done {
+      border-color: #16a34a;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+      white-space: nowrap;
+    }
+    .card.done .badge {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .card h3 { margin: 0.35rem 0; font-size: 1.08rem; color: #0f172a; line-height: 1.35; }
+    .cta { font-size: 0.84rem; font-weight: 600; color: #4f46e5; margin-top: 0.25rem; }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.85rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .panel {
+      display: none;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .panel.open { display: block; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .panel-head h2 { margin: 0; font-size: 1.38rem; }
+    .btn-hide {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-hide:hover { background: #e2e8f0; }
+    .info {
+      background: #eff6ff;
+      border-left: 4px solid #4f46e5;
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.5rem;
+      font-size: 0.94rem;
+    }
+    .passage p { margin-bottom: 1.25rem; font-size: 1.05rem; }
+    .gap-box {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      margin: 0 2px;
+    }
+    .num {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #4f46e5;
+      margin-right: 4px;
+    }
+    input.gap, select.gap-sel {
+      padding: 4px 9px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    input.gap { width: 108px; text-align: center; }
+    select.gap-sel { cursor: pointer; }
+    input.gap:focus, select.gap-sel:focus, input.kwt-input:focus, input.fix-input:focus {
+      outline: none;
+      border-color: #4f46e5;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.14);
+    }
+
+    /* Key Word Transformation Layout */
+    .kwt-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .kwt-orig {
+      font-size: 1.02rem;
+      margin-bottom: 0.35rem;
+    }
+    .kwt-word {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+    .kwt-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 1.02rem;
+    }
+    input.kwt-input {
+      width: 245px;
+      max-width: 100%;
+      padding: 5px 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    /* Correct the Mistakes Layout */
+    .fix-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .fix-orig {
+      font-size: 0.92rem;
+      color: #475569;
+      margin-bottom: 0.4rem;
+    }
+    input.fix-input {
+      width: 100%;
+      padding: 6px 10px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .exp-box {
+      display: none;
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.85rem;
+      background: #ffffff;
+      border-left: 3px solid #4f46e5;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    /* Validation States */
+    .ok {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      font-weight: 600;
+    }
+    .no {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid #e2e8f0;
+      align-items: center;
+    }
+    .btn {
+      padding: 0.65rem 1.3rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-primary { background: #4f46e5; color: #ffffff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-sec { background: #e2e8f0; color: #334155; }
+    .btn-sec:hover { background: #cbd5e1; }
+    .feedback {
+      margin-left: auto;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+    }
+    .feedback.perfect { background: #dcfce7; color: #15803d; }
+    .key-box {
+      display: none;
+      margin-top: 1.4rem;
+      padding: 1.2rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .key-box h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.55rem;
+    }
+    .key-list-single {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>English B2–C1 Challenge Hub</h1>
+      <p>Choose any challenge below in any order to earn XP!</p>
+    </div>
+    <div class="stats">
+      <span class="xp">⭐ <span id="xp-total">0</span> XP</span>
+      <span>🏆 <span id="done-total">0</span> / 4 Completed</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="label">Click a headline to open the exercise</div>
+  <div class="grid">
+    <div class="card" id="card-ex1" onclick="toggleEx('ex1')">
+      <div>
+        <div class="card-top">
+          <span class="tag">Open Cloze</span>
+          <span class="badge" id="badge-ex1">Not started</span>
+        </div>
+        <h3>1. Social Media &amp; Exam Stress</h3>
+        <div class="cta" id="cta-ex1">Click to open →</div>
+      </div>
+      <div class="card-foot">
+        <span id="cscore-ex1">0 / 15</span>
+        <span>Max: 200 XP</span>
+      </div>
+    </div>
+
+    <div class="card" id="card-ex2" onclick="toggleEx('ex2')">
+      <div>
+        <div class="card-top">
+          <span class="tag">Multiple Choice</span>
+          <span class="badge" id="badge-ex2">Not started</span>
+        </div>
+        <h3>2. The Netherlands</h3>
+        <div class="cta" id="cta-ex2">Click to open →</div>
+      </div>
+      <div class="card-foot">
+        <span id="cscore-ex2">0 / 8</span>
+        <span>Max: 130 XP</span>
+      </div>
+    </div>
+
+    <div class="card" id="card-ex3" onclick="toggleEx('ex3')">
+      <div>
+        <div class="card-top">
+          <span class="tag">Transformations</span>
+          <span class="badge" id="badge-ex3">Not started</span>
+        </div>
+        <h3>3. Key Word Transformations</h3>
+        <div class="cta" id="cta-ex3">Click to open →</div>
+      </div>
+      <div class="card-foot">
+        <span id="cscore-ex3">0 / 8</span>
+        <span>Max: 130 XP</span>
+      </div>
+    </div>
+
+    <div class="card" id="card-ex4" onclick="toggleEx('ex4')">
+      <div>
+        <div class="card-top">
+          <span class="tag">Error Correction</span>
+          <span class="badge" id="badge-ex4">Not started</span>
+        </div>
+        <h3>4. Correct the Mistakes</h3>
+        <div class="cta" id="cta-ex4">Click to open →</div>
+      </div>
+      <div class="card-foot">
+        <span id="cscore-ex4">0 / 25</span>
+        <span>Max: 300 XP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXERCISE 1: SOCIAL MEDIA ==================== -->
+  <div class="panel" id="ex1">
+    <div class="panel-head">
+      <h2>1. Open Cloze: Social Media &amp; Exam Stress</h2>
+      <button class="btn-hide" onclick="closeAll()">✕ Hide Exercise</button>
+    </div>
+    <div class="info">
+      <strong>Instructions:</strong> Type <strong>one word</strong> that best fits each gap. Earn <strong>10 XP</strong> per correct answer + <strong>50 XP bonus</strong> for 100%!
+    </div>
+    <div class="passage">
+      <p>
+        You know exams are around the corner, and you can’t stop checking your Facebook? If that is
+        <span class="gap-box"><span class="num">(1)</span><input type="text" class="gap" data-id="1" autocomplete="off"></span>,
+        you are
+        <span class="gap-box"><span class="num">(2)</span><input type="text" class="gap" data-id="2" autocomplete="off"></span>
+        to get bad results because of your more than apparent internet addiction.
+      </p>
+      <p>
+        <span class="gap-box"><span class="num">(3)</span><input type="text" class="gap" data-id="3" autocomplete="off"></span>
+        can be considered an internet addict when the internet becomes a priority in life, above other priorities, such as exams. Social media is known
+        <span class="gap-box"><span class="num">(4)</span><input type="text" class="gap" data-id="4" autocomplete="off"></span>
+        a rush of happiness and contentment
+        <span class="gap-box"><span class="num">(5)</span><input type="text" class="gap" data-id="5" autocomplete="off"></span>
+        the release of dopamine, a neurotransmitter which helps control the brain’s reward and pleasure centres, and which plays a key role in addictions. The more people use social media,
+        <span class="gap-box"><span class="num">(6)</span><input type="text" class="gap" data-id="6" autocomplete="off"></span>
+        stimulation they receive, which makes them more vulnerable to addiction.
+      </p>
+      <p>
+        And teens get more easily addicted to the internet and social media because their brains are still developing and they still have to set their priorities, and that makes it more difficult
+        <span class="gap-box"><span class="num">(7)</span><input type="text" class="gap" data-id="7" autocomplete="off"></span>
+        control their use of social media even when they know that they really need to study for exams.
+      </p>
+      <p>
+        Social media is a constant source of text, photographs, videos – all of
+        <span class="gap-box"><span class="num">(8)</span><input type="text" class="gap" data-id="8" autocomplete="off"></span>
+        provide stimulus to the brain making the activity addictive. And peer pressure also adds to it, because teenagers feel that they would miss out on what’s going on among their friends if they
+        <span class="gap-box"><span class="num">(9)</span><input type="text" class="gap" data-id="9" autocomplete="off"></span>
+        constantly check their Instagram, WhatsApp or Facebook.
+      </p>
+      <p>
+        <span class="gap-box"><span class="num">(10)</span><input type="text" class="gap" data-id="10" autocomplete="off"></span>
+        seems that addiction to social media is more common in teens with lower self-esteem,
+        <span class="gap-box"><span class="num">(11)</span><input type="text" class="gap" data-id="11" autocomplete="off"></span>
+        their online interactions make them
+        <span class="gap-box"><span class="num">(12)</span><input type="text" class="gap" data-id="12" autocomplete="off"></span>
+        they are part of a group.
+      </p>
+      <p>
+        Of course, parents on
+        <span class="gap-box"><span class="num">(13)</span><input type="text" class="gap" data-id="13" autocomplete="off"></span>
+        don’t have a clue what their kids do online. Not only
+        <span class="gap-box"><span class="num">(14)</span><input type="text" class="gap" data-id="14" autocomplete="off"></span>
+        have little or no idea how to technically control their children’s behaviour online, but they also have the added problem that teenagers are absolute experts
+        <span class="gap-box"><span class="num">(15)</span><input type="text" class="gap" data-id="15" autocomplete="off"></span>
+        concealing everything from their parents.
+      </p>
+    </div>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="checkEx('ex1')">Check &amp; Claim Points</button>
+      <button class="btn btn-sec" onclick="toggleAnswers('ex1')">Show / Hide Answers</button>
+      <button class="btn btn-sec" onclick="resetEx('ex1')">Reset</button>
+      <div class="feedback" id="fb-ex1"></div>
+    </div>
+    <div class="key-box" id="key-ex1">
+      <h3>Accepted Answers</h3>
+      <div class="key-grid" id="list-ex1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EXERCISE 2: THE NETHERLANDS ==================== -->
+  <div class="panel" id="ex2">
+    <div class="panel-head">
+      <h2>2. Multiple Choice Cloze: The Netherlands</h2>
+      <button class="btn-hide" onclick="closeAll()">✕ Hide Exercise</button>
+    </div>
+    <div class="info">
+      <strong>Instructions:</strong> Choose the word (A, B, C or D) that best fits each gap. Earn <strong>10 XP</strong> per correct answer + <strong>50 XP bonus</strong> for 100%!
+    </div>
+    <div class="passage">
+      <p>
+        Welcome to the Netherlands, a small country that only extends, at its broadest, 312 km north to south, and 264 km east to west -
+        <span class="gap-box"><span class="num">(1)</span>
+          <select class="gap-sel" data-id="1">
+            <option value="">-- choose --</option>
+            <option value="so">A) so</option>
+            <option value="despite">B) despite</option>
+            <option value="in spite of">C) in spite of</option>
+            <option value="although">D) although</option>
+          </select>
+        </span>
+        the land area slightly increases each year as a
+        <span class="gap-box"><span class="num">(2)</span>
+          <select class="gap-sel" data-id="2">
+            <option value="">-- choose --</option>
+            <option value="whole">A) whole</option>
+            <option value="consequently">B) consequently</option>
+            <option value="rule">C) rule</option>
+            <option value="result">D) result</option>
+          </select>
+        </span>
+        of continuous land reclamation and drainage. With a lot of heart and much to offer, 'Holland,' as it is
+        <span class="gap-box"><span class="num">(3)</span>
+          <select class="gap-sel" data-id="3">
+            <option value="">-- choose --</option>
+            <option value="regularly">A) regularly</option>
+            <option value="occasionally">B) occasionally</option>
+            <option value="commonly">C) commonly</option>
+            <option value="unusually">D) unusually</option>
+          </select>
+        </span>
+        known to most of us abroad - a name stemming
+        <span class="gap-box"><span class="num">(4)</span>
+          <select class="gap-sel" data-id="4">
+            <option value="">-- choose --</option>
+            <option value="in">A) in</option>
+            <option value="from">B) from</option>
+            <option value="on">C) on</option>
+            <option value="of">D) of</option>
+          </select>
+        </span>
+        its once most prominent provinces - has more going on per kilometre than most countries, and more English-speaking natives. You'll be impressed by its
+        <span class="gap-box"><span class="num">(5)</span>
+          <select class="gap-sel" data-id="5">
+            <option value="">-- choose --</option>
+            <option value="historic">A) historic</option>
+            <option value="historical">B) historical</option>
+            <option value="historically">C) historically</option>
+            <option value="historian">D) historian</option>
+          </select>
+        </span>
+        cities and charmed by its countryside and villages, full of contrasts. From the exciting variety
+        <span class="gap-box"><span class="num">(6)</span>
+          <select class="gap-sel" data-id="6">
+            <option value="">-- choose --</option>
+            <option value="at">A) at</option>
+            <option value="in">B) in</option>
+            <option value="on">C) on</option>
+            <option value="for">D) for</option>
+          </select>
+        </span>
+        offer, you could choose a romantic canal boat tour in Amsterdam, a Royal Tour by coach in The Hague, or a hydrofoil tour around the biggest harbour in the world - Rotterdam. In season, you could visit the dazzling bulb fields, enjoy a full day on a boat, or take a bike tour through the pancake-flat countryside spiced with windmills. The possibilities are countless, and the nationwide tourist office is on hand to give you information and
+        <span class="gap-box"><span class="num">(7)</span>
+          <select class="gap-sel" data-id="7">
+            <option value="">-- choose --</option>
+            <option value="sit">A) sit</option>
+            <option value="catch">B) catch</option>
+            <option value="do">C) do</option>
+            <option value="make">D) make</option>
+          </select>
+        </span>
+        reservations. You'll have really
+        <span class="gap-box"><span class="num">(8)</span>
+          <select class="gap-sel" data-id="8">
+            <option value="">-- choose --</option>
+            <option value="few">A) few</option>
+            <option value="a few">B) a few</option>
+            <option value="little">C) little</option>
+            <option value="a little">D) a little</option>
+          </select>
+        </span>
+        language problems here, as the Dutch are real linguists and English is spoken here almost universally.
+      </p>
+    </div>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="checkEx('ex2')">Check &amp; Claim Points</button>
+      <button class="btn btn-sec" onclick="toggleAnswers('ex2')">Show / Hide Answers</button>
+      <button class="btn btn-sec" onclick="resetEx('ex2')">Reset</button>
+      <div class="feedback" id="fb-ex2"></div>
+    </div>
+    <div class="key-box" id="key-ex2">
+      <h3>Correct Answers</h3>
+      <div class="key-grid" id="list-ex2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EXERCISE 3: KEY WORD TRANSFORMATIONS ==================== -->
+  <div class="panel" id="ex3">
+    <div class="panel-head">
+      <h2>3. B2 First: Key Word Transformations</h2>
+      <button class="btn-hide" onclick="closeAll()">✕ Hide Exercise</button>
+    </div>
+    <div class="info">
+      <strong>Instructions:</strong> Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. <strong>Do not change the word given.</strong> You must use between <strong>two and five words</strong>, including the word given. Contractions count as two words and should only be used for negatives (e.g. <em>hadn't</em>). Multiple valid solutions are accepted!
+    </div>
+
+    <div class="kwt-list">
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>1.</strong> Many people think Steve stole the money.</div>
+        <div class="kwt-word">BELIEVED</div>
+        <div class="kwt-line">
+          <span>Steve</span>
+          <input type="text" class="kwt-input" data-id="1" autocomplete="off" placeholder="2–5 words">
+          <span>the money.</span>
+        </div>
+      </div>
+
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>2.</strong> The strong winds blew down the two ancient trees during the storm.</div>
+        <div class="kwt-word">BLOWN</div>
+        <div class="kwt-line">
+          <span>The two ancient trees</span>
+          <input type="text" class="kwt-input" data-id="2" autocomplete="off" placeholder="2–5 words">
+          <span>the storm.</span>
+        </div>
+      </div>
+
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>3.</strong> He doesn't have enough money to buy the computer.</div>
+        <div class="kwt-word">TOO</div>
+        <div class="kwt-line">
+          <span>The computer</span>
+          <input type="text" class="kwt-input" data-id="3" autocomplete="off" placeholder="2–5 words">
+          <span>to buy.</span>
+        </div>
+      </div>
+
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>4.</strong> "You should start a new hobby, Mr. Jenkins", the doctor said.</div>
+        <div class="kwt-word">TAKE</div>
+        <div class="kwt-line">
+          <span>The Doctor advised</span>
+          <input type="text" class="kwt-input" data-id="4" autocomplete="off" placeholder="2–5 words">
+          <span>a new hobby.</span>
+        </div>
+      </div>
+
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>5.</strong> It's 11.30 and we have been waiting here since half past ten.</div>
+        <div class="kwt-word">FOR</div>
+        <div class="kwt-line">
+          <span>It's 11.30 and we have been waiting</span>
+          <input type="text" class="kwt-input" data-id="5" autocomplete="off" placeholder="2–5 words">
+          <span>one hour.</span>
+        </div>
+      </div>
+
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>6.</strong> The man suddenly realised that the neighbor was watching him.</div>
+        <div class="kwt-word">WATCHED</div>
+        <div class="kwt-line">
+          <span>The man suddenly realised that he</span>
+          <input type="text" class="kwt-input" data-id="6" autocomplete="off" placeholder="2–5 words">
+          <span>the neighbor.</span>
+        </div>
+      </div>
+
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>7.</strong> I could never have passed that exam without your help.</div>
+        <div class="kwt-word">YOU</div>
+        <div class="kwt-line">
+          <span>I could never have passed that exam</span>
+          <input type="text" class="kwt-input" data-id="7" autocomplete="off" placeholder="2–5 words">
+          <span>me.</span>
+        </div>
+      </div>
+
+      <div class="kwt-item">
+        <div class="kwt-orig"><strong>8.</strong> We paid some people to landscape the garden for us last year.</div>
+        <div class="kwt-word">HAD</div>
+        <div class="kwt-line">
+          <span>We</span>
+          <input type="text" class="kwt-input" data-id="8" autocomplete="off" placeholder="2–5 words">
+          <span>last year.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" onclick="checkEx('ex3')">Check &amp; Claim Points</button>
+      <button class="btn btn-sec" onclick="toggleAnswers('ex3')">Show / Hide Answers</button>
+      <button class="btn btn-sec" onclick="resetEx('ex3')">Reset</button>
+      <div class="feedback" id="fb-ex3"></div>
+    </div>
+    <div class="key-box" id="key-ex3">
+      <h3>Possible Solutions (2–5 words)</h3>
+      <div class="key-list-single" id="list-ex3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EXERCISE 4: CORRECT THE MISTAKES ==================== -->
+  <div class="panel" id="ex4">
+    <div class="panel-head">
+      <h2>4. Grammar Challenge: Correct the Mistakes</h2>
+      <button class="btn-hide" onclick="closeAll()">✕ Hide Exercise</button>
+    </div>
+    <div class="info">
+      <strong>Instructions:</strong> Each sentence below contains a grammar mistake. Edit the sentence in the box so that it is grammatically correct. Earn <strong>10 XP</strong> per sentence + <strong>50 XP bonus</strong> for all 25!
+    </div>
+
+    <div id="fix-container"></div>
+
+    <div class="controls">
+      <button class="btn btn-primary" onclick="checkEx('ex4')">Check &amp; Claim Points</button>
+      <button class="btn btn-sec" onclick="toggleExplanations()">Show / Hide Explanations</button>
+      <button class="btn btn-sec" onclick="resetEx('ex4')">Reset</button>
+      <div class="feedback" id="fb-ex4"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var ANSWERS = {
+    ex1: {
+      1: ["so", "true", "correct"],
+      2: ["likely", "bound", "certain", "sure"],
+      3: ["someone", "somebody", "one", "anyone", "you"],
+      4: ["for"],
+      5: ["through", "via", "by", "from"],
+      6: ["the more", "more"],
+      7: ["to"],
+      8: ["which"],
+      9: ["didn't", "did not"],
+      10: ["it"],
+      11: ["as", "since", "because", "for"],
+      12: ["feel", "believe", "think"],
+      13: ["average", "the whole"],
+      14: ["do they"],
+      15: ["at", "in"]
+    },
+    ex2: {
+      1: ["although"],
+      2: ["result"],
+      3: ["commonly"],
+      4: ["from"],
+      5: ["historic"],
+      6: ["on"],
+      7: ["make"],
+      8: ["few"]
+    },
+    ex3: {
+      1: [
+        "is believed to have stolen",
+        "was believed to have stolen"
+      ],
+      2: [
+        "were blown down during",
+        "were blown down in"
+      ],
+      3: [
+        "is too expensive for him",
+        "was too expensive for him",
+        "is much too expensive for him",
+        "is far too expensive for him",
+        "is too costly for him"
+      ],
+      4: [
+        "mr. jenkins to take up",
+        "mr jenkins to take up",
+        "mr. jenkins to take"
+      ],
+      5: [
+        "here for",
+        "for"
+      ],
+      6: [
+        "was being watched by"
+      ],
+      7: [
+        "if you hadn't helped",
+        "if you had not helped",
+        "had you not helped",
+        "but for you helping",
+        "without you helping"
+      ],
+      8: [
+        "had the garden landscaped",
+        "had our garden landscaped"
+      ]
+    }
+  };
+
+  var MISTAKES_DATA = [
+    {
+      id: 1,
+      orig: "I never traveled internationally. I might next year, though.",
+      accepted: [
+        "I've never traveled internationally. I might next year, though.",
+        "I have never traveled internationally. I might next year, though.",
+        "I've never travelled internationally. I might next year, though.",
+        "I have never travelled internationally. I might next year, though."
+      ],
+      fixLabel: "I've never traveled internationally. I might next year, though.",
+      exp: "Use the present perfect ('I've never traveled') for life experiences up to now that could still happen in the future."
+    },
+    {
+      id: 2,
+      orig: "I really enjoyed to be there yesterday.",
+      accepted: [
+        "I really enjoyed being there yesterday."
+      ],
+      fixLabel: "I really enjoyed being there yesterday.",
+      exp: "The verb 'enjoy' is followed by a gerund (-ing form), not an infinitive."
+    },
+    {
+      id: 3,
+      orig: "If you want to be successful, you need to believe in you.",
+      accepted: [
+        "If you want to be successful, you need to believe in yourself."
+      ],
+      fixLabel: "If you want to be successful, you need to believe in yourself.",
+      exp: "When the subject and object refer to the same person, use a reflexive pronoun ('yourself')."
+    },
+    {
+      id: 4,
+      orig: "She’s really selfish. She only cares about her.",
+      accepted: [
+        "She's really selfish. She only cares about herself.",
+        "She is really selfish. She only cares about herself."
+      ],
+      fixLabel: "She’s really selfish. She only cares about herself.",
+      exp: "Use the reflexive pronoun 'herself' because the subject ('She') and object are the same person."
+    },
+    {
+      id: 5,
+      orig: "They’ve been married during ten years.",
+      accepted: [
+        "They've been married for ten years.",
+        "They have been married for ten years."
+      ],
+      fixLabel: "They’ve been married for ten years.",
+      exp: "Use 'for' (not 'during') to express the duration of an unfinished action ('ten years')."
+    },
+    {
+      id: 6,
+      orig: "Is important to be polite and respectful.",
+      accepted: [
+        "It is important to be polite and respectful.",
+        "It's important to be polite and respectful."
+      ],
+      fixLabel: "It is important to be polite and respectful.",
+      exp: "English sentences require an explicit subject; use the dummy subject 'It'."
+    },
+    {
+      id: 7,
+      orig: "I wish I have more time to finish the proposal.",
+      accepted: [
+        "I wish I had more time to finish the proposal."
+      ],
+      fixLabel: "I wish I had more time to finish the proposal.",
+      exp: "After 'I wish' for a present unreal situation, use the past simple ('had')."
+    },
+    {
+      id: 8,
+      orig: "I work here since 2010.",
+      accepted: [
+        "I've worked here since 2010.",
+        "I have worked here since 2010.",
+        "I've been working here since 2010.",
+        "I have been working here since 2010."
+      ],
+      fixLabel: "I've worked / I've been working here since 2010.",
+      exp: "Use the present perfect or present perfect continuous for actions starting in the past and continuing now."
+    },
+    {
+      id: 9,
+      orig: "I’ve been studied a lot lately.",
+      accepted: [
+        "I've been studying a lot lately.",
+        "I have been studying a lot lately."
+      ],
+      fixLabel: "I’ve been studying a lot lately.",
+      exp: "Present perfect continuous requires 'have/has + been + -ing' ('studying')."
+    },
+    {
+      id: 10,
+      orig: "The TV is too loud? Okay, I turn it down.",
+      accepted: [
+        "The TV is too loud? Okay, I'll turn it down.",
+        "The TV is too loud? Okay, I will turn it down."
+      ],
+      fixLabel: "The TV is too loud? Okay, I’ll turn it down.",
+      exp: "Use 'will' ('I'll') for spontaneous decisions or offers made at the moment of speaking."
+    },
+    {
+      id: 11,
+      orig: "When I was a kid I used to playing sports with my friends.",
+      accepted: [
+        "When I was a kid I used to play sports with my friends.",
+        "When I was a kid, I used to play sports with my friends."
+      ],
+      fixLabel: "When I was a kid I used to play sports with my friends.",
+      exp: "Past habits use 'used to + base verb' ('play')."
+    },
+    {
+      id: 12,
+      orig: "Waking up early was hard at first, but now I’m used to do it.",
+      accepted: [
+        "Waking up early was hard at first, but now I'm used to doing it.",
+        "Waking up early was hard at first, but now I am used to doing it."
+      ],
+      fixLabel: "Waking up early was hard at first, but now I’m used to doing it.",
+      exp: "'Be used to' (meaning accustomed to) is followed by a gerund ('doing')."
+    },
+    {
+      id: 13,
+      orig: "This office isn’t as big than the other office.",
+      accepted: [
+        "This office isn't as big as the other office.",
+        "This office is not as big as the other office."
+      ],
+      fixLabel: "This office isn’t as big as the other office.",
+      exp: "Equal/unequal comparisons use 'as + adjective + as', never 'than'."
+    },
+    {
+      id: 14,
+      orig: "They didn’t think that the house was enough big.",
+      accepted: [
+        "They didn't think that the house was big enough.",
+        "They did not think that the house was big enough.",
+        "They didn't think the house was big enough."
+      ],
+      fixLabel: "They didn’t think that the house was big enough.",
+      exp: "'Enough' goes AFTER an adjective ('big enough')."
+    },
+    {
+      id: 15,
+      orig: "I had to think about the problem for a while, but I finally figured out it.",
+      accepted: [
+        "I had to think about the problem for a while, but I finally figured it out."
+      ],
+      fixLabel: "I had to think about the problem for a while, but I finally figured it out.",
+      exp: "With separable phrasal verbs, object pronouns ('it') must go between the verb and particle ('figured it out')."
+    },
+    {
+      id: 16,
+      orig: "I got here late because the traffic.",
+      accepted: [
+        "I got here late because of the traffic.",
+        "I got here late due to the traffic.",
+        "I got here late because there was a lot of traffic.",
+        "I got here late because of traffic."
+      ],
+      fixLabel: "I got here late because of the traffic.",
+      exp: "'Because' needs a clause (subject + verb); before a noun phrase ('the traffic'), use 'because of'."
+    },
+    {
+      id: 17,
+      orig: "They’re looking forward to go on vacation next year.",
+      accepted: [
+        "They're looking forward to going on vacation next year.",
+        "They are looking forward to going on vacation next year."
+      ],
+      fixLabel: "They’re looking forward to going on vacation next year.",
+      exp: "In 'look forward to', 'to' is a preposition and must be followed by a gerund ('going')."
+    },
+    {
+      id: 18,
+      orig: "We need to analyze more deeply this problem.",
+      accepted: [
+        "We need to analyze this problem more deeply.",
+        "We need to analyse this problem more deeply."
+      ],
+      fixLabel: "We need to analyze this problem more deeply.",
+      exp: "Avoid placing an adverb between a verb and its direct object; place 'more deeply' at the end."
+    },
+    {
+      id: 19,
+      orig: "If we hire more people, we wouldn’t be so busy.",
+      accepted: [
+        "If we hired more people, we wouldn't be so busy.",
+        "If we hired more people, we would not be so busy.",
+        "If we hire more people, we won't be so busy.",
+        "If we hire more people, we will not be so busy."
+      ],
+      fixLabel: "If we hired more people, we wouldn’t be so busy. (OR: If we hire..., we won’t...)",
+      exp: "Match your conditionals: 2nd conditional ('If we hired..., we wouldn't...') or 1st conditional ('If we hire..., we won't...')."
+    },
+    {
+      id: 20,
+      orig: "Today we discussed about potential strategies.",
+      accepted: [
+        "Today we discussed potential strategies."
+      ],
+      fixLabel: "Today we discussed potential strategies.",
+      exp: "'Discuss' is a transitive verb and is never followed by 'about'."
+    },
+    {
+      id: 21,
+      orig: "This will allow us to concentrate on our business and don’t worry about our IT infrastructure.",
+      accepted: [
+        "This will allow us to concentrate on our business and not worry about our IT infrastructure.",
+        "This will allow us to concentrate on our business and to not worry about our IT infrastructure."
+      ],
+      fixLabel: "This will allow us to concentrate on our business and (to) not worry about our IT infrastructure.",
+      exp: "Use the negative infinitive '(to) not worry' to parallel 'to concentrate', rather than imperative 'don't'."
+    },
+    {
+      id: 22,
+      orig: "They gave him more responsibilities due to he is handling his current responsibilities very well.",
+      accepted: [
+        "They gave him more responsibilities because he is handling his current responsibilities very well.",
+        "They gave him more responsibilities since he is handling his current responsibilities very well.",
+        "They gave him more responsibilities as he is handling his current responsibilities very well."
+      ],
+      fixLabel: "They gave him more responsibilities since / because he is handling his current responsibilities very well.",
+      exp: "'Due to' is followed by a noun; before a full clause (subject + verb), use 'because', 'since', or 'as'."
+    },
+    {
+      id: 23,
+      orig: "They wouldn’t let me to leave early today even though I had something really important to take care of.",
+      accepted: [
+        "They wouldn't let me leave early today even though I had something really important to take care of.",
+        "They would not let me leave early today even though I had something really important to take care of."
+      ],
+      fixLabel: "They wouldn’t let me leave early today even though I had something really important to take care of.",
+      exp: "'Let + object' is followed by the bare infinitive ('leave'), without 'to'."
+    },
+    {
+      id: 24,
+      orig: "In the meantime John prepared breakfast, I worked on putting the finishing touches on my presentation.",
+      accepted: [
+        "While John prepared breakfast, I worked on putting the finishing touches on my presentation.",
+        "Whilst John prepared breakfast, I worked on putting the finishing touches on my presentation."
+      ],
+      fixLabel: "While John prepared breakfast, I worked on putting the finishing touches on my presentation.",
+      exp: "Use 'While' to introduce a clause describing two simultaneous actions."
+    },
+    {
+      id: 25,
+      orig: "I wish to have a relaxing vacation this December.",
+      accepted: [
+        "I hope to have a relaxing vacation this December.",
+        "I want to have a relaxing vacation this December."
+      ],
+      fixLabel: "I hope to have a relaxing vacation this December.",
+      exp: "Use 'hope' or 'want' for realistic future desires; 'wish' is normally reserved for hypothetical situations."
+    }
+  ];
+
+  // Build Exercise 4 DOM dynamically
+  function buildMistakesUI() {
+    var container = document.getElementById("fix-container");
+    var html = "";
+    for (var i = 0; i < MISTAKES_DATA.length; i++) {
+      var item = MISTAKES_DATA[i];
+      var safeVal = item.orig.replace(/"/g, "&quot;");
+      html += '<div class="fix-item">' +
+        '<div class="fix-orig"><strong>' + item.id + '.</strong> ' + item.orig + '</div>' +
+        '<input type="text" class="fix-input" data-id="' + item.id + '" value="' + safeVal + '" autocomplete="off">' +
+        '<div class="exp-box" id="exp-' + item.id + '"><strong>Correction:</strong> ' + item.fixLabel + '<br><em>Why:</em> ' + item.exp + '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  var currentOpen = null;
+  var state = {
+    ex1: { score: 0, total: 15, xp: 0, done: false },
+    ex2: { score: 0, total: 8, xp: 0, done: false },
+    ex3: { score: 0, total: 8, xp: 0, done: false },
+    ex4: { score: 0, total: 25, xp: 0, done: false }
+  };
+
+  try {
+    var saved = localStorage.getItem("eng_b2c1_state_v2");
+    if (saved) state = JSON.parse(saved);
+  } catch (e) {}
+
+  function normalizeStr(s) {
+    return s
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/\s+/g, " ")
+      .replace(/\s+([.,?!])/g, "$1")
+      .trim();
+  }
+
+  function renderMenu() {
+    var xpSum = 0;
+    var doneSum = 0;
+    var keys = ["ex1", "ex2", "ex3", "ex4"];
+
+    for (var i = 0; i < keys.length; i++) {
+      var id = keys[i];
+      var d = state[id];
+      xpSum += d.xp;
+      if (d.done) doneSum++;
+
+      var card = document.getElementById("card-" + id);
+      var badge = document.getElementById("badge-" + id);
+      var cscore = document.getElementById("cscore-" + id);
+      var cta = document.getElementById("cta-" + id);
+
+      cscore.textContent = d.score + " / " + d.total + " (" + d.xp + " XP)";
+
+      if (d.done) {
+        card.classList.add("done");
+        badge.textContent = "✓ Done!";
+      } else if (d.score > 0) {
+        card.classList.remove("done");
+        badge.textContent = "In progress";
+      } else {
+        card.classList.remove("done");
+        badge.textContent = "Not started";
+      }
+
+      cta.textContent = (currentOpen === id) ? "Currently open ↓" : "Click to open →";
+    }
+
+    document.getElementById("xp-total").textContent = xpSum;
+    document.getElementById("done-total").textContent = doneSum;
+
+    try {
+      localStorage.setItem("eng_b2c1_state_v2", JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function toggleEx(id) {
+    if (currentOpen === id) {
+      closeAll();
+      return;
+    }
+    var panels = document.querySelectorAll(".panel");
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < panels.length; i++) panels[i].classList.remove("open");
+    for (var j = 0; j < cards.length; j++) cards[j].classList.remove("open");
+
+    document.getElementById(id).classList.add("open");
+    document.getElementById("card-" + id).classList.add("open");
+    currentOpen = id;
+    renderMenu();
+  }
+
+  function closeAll() {
+    var panels = document.querySelectorAll(".panel");
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < panels.length; i++) panels[i].classList.remove("open");
+    for (var j = 0; j < cards.length; j++) cards[j].classList.remove("open");
+    currentOpen = null;
+    renderMenu();
+  }
+
+  function checkEx(id) {
+    var score = 0;
+    var total = 0;
+
+    if (id === "ex4") {
+      var inputs = document.querySelectorAll("#ex4 input.fix-input");
+      total = inputs.length;
+      for (var i = 0; i < inputs.length; i++) {
+        var inp = inputs[i];
+        var itemData = MISTAKES_DATA[i];
+        var userClean = normalizeStr(inp.value);
+        var matched = false;
+
+        for (var a = 0; a < itemData.accepted.length; a++) {
+          if (normalizeStr(itemData.accepted[a]) === userClean) {
+            matched = true;
+            break;
+          }
+        }
+
+        inp.classList.remove("ok", "no");
+        if (matched) {
+          inp.classList.add("ok");
+          score++;
+        } else {
+          inp.classList.add("no");
+        }
+      }
+    } else {
+      var box = document.getElementById(id);
+      var fields = box.querySelectorAll("input.gap, select.gap-sel, input.kwt-input");
+      var ans = ANSWERS[id];
+      total = fields.length;
+
+      for (var k = 0; k < fields.length; k++) {
+        var f = fields[k];
+        var num = f.getAttribute("data-id");
+        var val = normalizeStr(f.value);
+        var valid = ans[num] || [];
+        var isOk = false;
+
+        for (var v = 0; v < valid.length; v++) {
+          if (normalizeStr(valid[v]) === val) {
+            isOk = true;
+            break;
+          }
+        }
+
+        f.classList.remove("ok", "no");
+        if (isOk) {
+          f.classList.add("ok");
+          score++;
+        } else {
+          f.classList.add("no");
+        }
+      }
+    }
+
+    var perfect = (score === total);
+    var earned = (score * 10) + (perfect ? 50 : 0);
+
+    if (earned >= state[id].xp) {
+      state[id].score = score;
+      state[id].xp = earned;
+      if (perfect) state[id].done = true;
+    }
+
+    var fb = document.getElementById("fb-" + id);
+    if (perfect) {
+      fb.className = "feedback perfect";
+      fb.textContent = "🎉 Perfect! " + score + "/" + total + " (+" + earned + " XP)";
+      launchConfetti();
+    } else {
+      fb.className = "feedback";
+      fb.textContent = "Score: " + score + "/" + total + " (" + earned + " XP) — Get 100% for +50 Bonus XP!";
+    }
+
+    renderMenu();
+  }
+
+  function resetEx(id) {
+    if (id === "ex4") {
+      var inputs = document.querySelectorAll("#ex4 input.fix-input");
+      for (var i = 0; i < inputs.length; i++) {
+        inputs[i].value = MISTAKES_DATA[i].orig;
+        inputs[i].classList.remove("ok", "no");
+        document.getElementById("exp-" + MISTAKES_DATA[i].id).style.display = "none";
+      }
+    } else {
+      var box = document.getElementById(id);
+      var fields = box.querySelectorAll("input.gap, select.gap-sel, input.kwt-input");
+      for (var k = 0; k < fields.length; k++) {
+        fields[k].value = "";
+        fields[k].classList.remove("ok", "no");
+      }
+      document.getElementById("key-" + id).style.display = "none";
+    }
+
+    var fb = document.getElementById("fb-" + id);
+    fb.textContent = "";
+    fb.className = "feedback";
+  }
+
+  function toggleAnswers(id) {
+    var keyBox = document.getElementById("key-" + id);
+    var list = document.getElementById("list-" + id);
+    if (keyBox.style.display === "block") {
+      keyBox.style.display = "none";
+      return;
+    }
+    list.innerHTML = "";
+    var ans = ANSWERS[id];
+    for (var k in ans) {
+      if (ans.hasOwnProperty(k)) {
+        var div = document.createElement("div");
+        div.innerHTML = "<strong>(" + k + ")</strong> " + ans[k].join(" <strong>OR</strong> ");
+        list.appendChild(div);
+      }
+    }
+    keyBox.style.display = "block";
+  }
+
+  var expVisible = false;
+  function toggleExplanations() {
+    expVisible = !expVisible;
+    for (var i = 0; i < MISTAKES_DATA.length; i++) {
+      var el = document.getElementById("exp-" + MISTAKES_DATA[i].id);
+      el.style.display = expVisible ? "block" : "none";
+    }
+  }
+
+  function launchConfetti() {
+    var canvas = document.getElementById("confetti-canvas");
+    var ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    var colors = ["#4f46e5", "#16a34a", "#f59e0b", "#ec4899", "#06b6d4"];
+    var pieces = [];
+    for (var i = 0; i < 120; i++) {
+      pieces.push({
+        x: canvas.width / 2,
+        y: canvas.height * 0.6,
+        vx: (Math.random() - 0.5) * 16,
+        vy: (Math.random() - 1) * 16 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360
+      });
+    }
+
+    var frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var i = 0; i < pieces.length; i++) {
+        var p = pieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.45;
+        p.rot += 6;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+      frame++;
+      if (frame < 90) {
+        requestAnimationFrame(draw);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    draw();
+  }
+
+  buildMistakesUI();
+  renderMenu();
+</script>
+
+</body>
+</html>
